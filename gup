@@ -1,0 +1,26 @@
+#!/bin/bash
+
+# Dossier contenant tous tes dépôts
+PRO_FOLDER=~/Bureau/Programmation
+
+# Aller dans ce dossier
+cd $PRO_FOLDER
+
+# Trouver tous les dossiers .git
+mapfile -t REPOS < <(find . -type d -name ".git")
+
+# Boucle sur chaque repo
+for git_dir in "${REPOS[@]}"; do
+    repo_dir="${git_dir%/.git}"  # Supprime le suffixe /.git
+
+    echo "📁 Mise à jour de $repo_dir"
+    
+    # Aller dans le dossier du repo et faire un git pull
+    (
+        cd "$repo_dir" && git pull
+    )
+    
+    echo "----------------------------------"
+done
+
+
